@@ -1,0 +1,29 @@
+name: Update Pixel Profile
+
+on:
+  push:
+    paths:
+      - profile.json
+      - scripts/**
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate pixel-art SVGs
+        run: python scripts/generate_profile.py --config profile.json --out assets
+      - name: Commit generated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || git commit -m "Update pixel-profile assets"
+          git push

@@ -1,0 +1,86 @@
+{
+  "title": "RAMIN",
+  "handle": "0xramin",
+  "tagline": "I BUILD WHAT I NEED.",
+  "card_title": "STATUS.EXE",
+  "player": "0XRAMIN",
+  "fields": [
+    ["NAME", "RAMIN MAHMOODI"],
+    ["CLASS", "SYSTEMS & NET DEV"],
+    ["BASE", "TABRIZ, IRAN"]
+  ],
+  "stack": ["C++", "C", "GO", "TS", "JS", "PY", "KT", "MATLAB"],
+  "status": "ONLINE · OPEN TO COLLAB",
+  "quest": "NETWORK TOOLS & C++ ENGINES",
+  "footer": "THANKS FOR VISITING *",
+  "footer_hint": "PRESS START",
+  "theme": "dusk",
+  "character": "robot",
+  "email": "78ramin@gmail.com",
+  "projects": [
+    {
+      "name": "IranTUN",
+      "lang": "SHELL",
+      "stars": 3,
+      "tag": "VLESS · PROXY",
+      "desc": "Route VLESS WebSocket traffic through multiple shared hosts."
+    },
+    {
+      "name": "Hemera",
+      "lang": "C++",
+      "stars": 3,
+      "tag": "AETHER · WIN32",
+      "desc": "Pure C++ native Aether network engine and Windows client."
+    },
+    {
+      "name": "3x-hub",
+      "lang": "HTML",
+      "stars": 1,
+      "tag": "NEO-BRUTAL UI",
+      "desc": "Neo-brutalism custom subscription page for 3x-ui panels."
+    },
+    {
+      "name": "ArvanScanner",
+      "lang": "NSIS",
+      "stars": 1,
+      "tag": "EDGE · SCANNER",
+      "desc": "Find fast IP addresses for ArvanCloud edge servers."
+    },
+    {
+      "name": "MTLink",
+      "lang": "KOTLIN",
+      "stars": 1,
+      "tag": "ANDROID · MTPROTO",
+      "desc": "Collect, test and organize Telegram proxies on Android."
+    },
+    {
+      "name": "NanoRay",
+      "lang": "C++",
+      "stars": 1,
+      "tag": "TUNNEL · WIN32",
+      "desc": "Lightweight Windows tunnel client for VLESS and Trojan."
+    },
+    {
+      "name": "RealityScanner",
+      "lang": "C",
+      "stars": 1,
+      "tag": "SNI · 3X-UI",
+      "desc": "Test SNI hosts for Reality configs from Windows desktop."
+    },
+    {
+      "name": "ternaryphasediagram",
+      "lang": "MATLAB",
+      "stars": 1,
+      "tag": "THERMODYNAMICS",
+      "desc": "Plot thermodynamic ternary phase diagrams in MATLAB."
+    }
+  ],
+  "languages": [
+    ["C++", 41.4],
+    ["JS", 18.0],
+    ["C", 14.9],
+    ["TS", 8.9],
+    ["HTML", 6.8],
+    ["OTHER", 10.0]
+  ]
+}
