@@ -298,6 +298,7 @@ def main():
     files = {
         "hero.svg": build_hero(),
         "langs.svg": build_langs(),
+        "spacer.svg": '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>\n',
     }
     for name, content in files.items():
         path = os.path.join(OUT_DIR, name)
