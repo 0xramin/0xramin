@@ -1,28 +1,77 @@
 """Minimal handcrafted pixel-art SVG generator for 0xramin's GitHub profile.
 
-Generates two crisp, self-contained SMIL-animated SVGs (`assets/hero.svg` and
-`assets/langs.svg`) using pure SVG paths and rectangles with zero external
-fonts, scripts, or third-party image services.
+Generates transparent-background light and dark SVG variants (`hero-light.svg`,
+`hero-dark.svg`, `langs-light.svg`, `langs-dark.svg`, plus `spacer.svg`) using
+pure SVG paths, rectangles, and SMIL animations with zero external dependencies.
 """
 
 import os
 
 OUT_DIR = "assets"
 
-PALETTE = {
-    "bg": "#0f121a",
-    "panel": "#171c28",
-    "border": "#2b3348",
-    "text": "#f0f4ff",
-    "muted": "#7e89a3",
-    "sub": "#9aa6c2",
-    "shadow": "#232a3e",
-    "cyan": "#58d1eb",
-    "green": "#7ee787",
-    "pink": "#ff7b9c",
-    "amber": "#ffb86c",
-    "purple": "#b392f0",
-    "slate": "#5b6884",
+THEMES = {
+    "light": {
+        "border": "#d0d7de",
+        "divider": "#e5e7eb",
+        "star": "#d0d7de",
+        "text": "#1f2328",
+        "muted": "#656d76",
+        "sub": "#57606a",
+        "shadow": "#d8dee4",
+        "cyan": "#0969da",
+        "green": "#1a7f37",
+        "steam": "#656d76",
+        "ws": {
+            "O": "#1f2328",
+            "M": "#d8dee4",
+            "D": "#8c959f",
+            "S": "#0d1b24",
+            "G": "#3fb950",
+            "C": "#58d1eb",
+            "K": "#6e7781",
+            "P": "#e11d48",
+            "R": "#9f1239",
+        },
+        "lang_colors": {
+            "C++": "#e11d48",
+            "JS": "#d97706",
+            "C": "#0969da",
+            "TS": "#1a7f37",
+            "HTML": "#8250df",
+            "OTHER": "#656d76",
+        },
+    },
+    "dark": {
+        "border": "#30363d",
+        "divider": "#21262d",
+        "star": "#30363d",
+        "text": "#e6edf3",
+        "muted": "#8b949e",
+        "sub": "#9aa6c2",
+        "shadow": "#21262d",
+        "cyan": "#58d1eb",
+        "green": "#7ee787",
+        "steam": "#e6edf3",
+        "ws": {
+            "O": "#07090e",
+            "M": "#9aa7c2",
+            "D": "#56637f",
+            "S": "#091821",
+            "G": "#7ee787",
+            "C": "#58d1eb",
+            "K": "#343d54",
+            "P": "#ff7b9c",
+            "R": "#c95474",
+        },
+        "lang_colors": {
+            "C++": "#ff7b9c",
+            "JS": "#ffb86c",
+            "C": "#58d1eb",
+            "TS": "#7ee787",
+            "HTML": "#b392f0",
+            "OTHER": "#8b949e",
+        },
+    },
 }
 
 # 5x7 crisp pixel font
@@ -95,18 +144,6 @@ WORKSTATION = [
     "DDDDDDDDDDDDDDDDDDDDDD",
 ]
 
-WORKSTATION_COLORS = {
-    "O": "#07090e",
-    "M": "#9aa7c2",
-    "D": "#56637f",
-    "S": "#091821",
-    "G": "#7ee787",
-    "C": "#58d1eb",
-    "K": "#343d54",
-    "P": "#ff7b9c",
-    "R": "#c95474",
-}
-
 
 def text_width(text, px, gap=1):
     return (len(text) * (5 + gap) - gap) * px
@@ -151,23 +188,23 @@ def sprite_paths(rows, x, y, px):
 def wrap_svg(w, h, body, label):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
-        f'viewBox="0 0 {w} {h}" shape-rendering="crispEdges" role="img" aria-label="{label}">'
+        f'viewBox="0 0 {w} {h}" role="img" aria-label="{label}">'
         f"{body}</svg>\n"
     )
 
 
-def build_hero():
+def build_hero(theme_name):
     W, H = 920, 240
-    P = PALETTE
+    P = THEMES[theme_name]
+    ws_colors = P["ws"]
 
-    # Subtle background stars (static + 3 gentle twinkling pixels)
     bg_stars = [
-        (34, 34, 4, "#242c42", None),
-        (216, 40, 4, "#242c42", "3.4s"),
+        (34, 34, 4, P["star"], None),
+        (206, 40, 4, P["star"], "3.4s"),
         (868, 36, 4, P["cyan"], "2.8s"),
-        (820, 152, 4, "#242c42", None),
-        (46, 206, 4, "#242c42", None),
-        (760, 46, 4, "#242c42", "4.0s"),
+        (820, 152, 4, P["star"], None),
+        (46, 206, 4, P["star"], None),
+        (760, 46, 4, P["star"], "4.0s"),
     ]
     star_svg = []
     for sx, sy, sz, col, dur in bg_stars:
@@ -180,31 +217,27 @@ def build_hero():
         else:
             star_svg.append(f'<rect x="{sx}" y="{sy}" width="{sz}" height="{sz}" fill="{col}"/>')
 
-    # Workstation sprite on the left
     px = 7
     wx, wy = 48, 72
     parts = sprite_paths(WORKSTATION, wx, wy, px)
-    sprite_svg = [f'<path d="{parts[k]}" fill="{WORKSTATION_COLORS[k]}"/>' for k in WORKSTATION_COLORS if k in parts]
+    sprite_svg = [f'<path d="{parts[k]}" fill="{ws_colors[k]}"/>' for k in ws_colors if k in parts]
 
-    # Blinking cursor inside CRT screen (row 5, col 5)
     sprite_svg.append(
-        f'<rect x="{wx + 5 * px}" y="{wy + 5 * px}" width="{px}" height="{px}" fill="{P["cyan"]}">'
+        f'<rect x="{wx + 5 * px}" y="{wy + 5 * px}" width="{px}" height="{px}" fill="{ws_colors["C"]}">'
         f'<animate attributeName="opacity" values="1;0;1" dur="1.1s" calcMode="discrete" repeatCount="indefinite"/></rect>'
     )
 
-    # Gentle rising coffee steam pixels above mug (cols 15 and 17)
-    for idx, (scol, begin) in enumerate([(15, "0s"), (17, "-1.1s")]):
+    for scol, begin in [(15, "0s"), (17, "-1.1s")]:
         stx = wx + scol * px
         sty = wy + 8 * px
         sprite_svg.append(
-            f'<rect x="{stx}" y="{sty}" width="{px - 2}" height="{px - 2}" fill="{P["text"]}">'
+            f'<rect x="{stx}" y="{sty}" width="{px - 2}" height="{px - 2}" fill="{P["steam"]}">'
             f'<animateTransform attributeName="transform" type="translate" '
             f'values="0 0;0 -7;0 -14" dur="2.2s" begin="{begin}" calcMode="discrete" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0.85;0.45;0" dur="2.2s" begin="{begin}" '
+            f'<animate attributeName="opacity" values="0.75;0.4;0" dur="2.2s" begin="{begin}" '
             f'calcMode="discrete" repeatCount="indefinite"/></rect>'
         )
 
-    # Right typography
     tx = 248
     tagline = "I BUILD WHAT I NEED."
     cur_x = tx + text_width(tagline, 3) + 8
@@ -214,9 +247,10 @@ def build_hero():
     badge_x = W - 40 - badge_w
 
     body = [
-        f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14" fill="{P["bg"]}" '
-        f'stroke="{P["border"]}" stroke-width="2"/>',
-        f'<rect x="218" y="28" width="2" height="{H - 56}" fill="#1c2233"/>',
+        f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="12" fill="none" '
+        f'stroke="{P["border"]}" stroke-width="1.5"/>',
+        '<g shape-rendering="crispEdges">',
+        f'<rect x="218" y="28" width="1.5" height="{H - 56}" fill="{P["divider"]}"/>',
         *star_svg,
         *sprite_svg,
         f'<path d="{text_path("0XRAMIN // TABRIZ", tx, 38, 2)}" fill="{P["muted"]}"/>',
@@ -231,27 +265,29 @@ def build_hero():
         f'<path d="{text_path("ONLINE", tx + 18, 194, 2)}" fill="{P["green"]}"/>',
         f'<path d="{text_path("·", tx + 98, 194, 2)}" fill="{P["muted"]}"/>',
         f'<path d="{text_path("78RAMIN@GMAIL.COM", tx + 116, 194, 2)}" fill="{P["text"]}"/>',
-        f'<rect x="{badge_x}" y="187" width="{badge_w}" height="28" rx="7" fill="{P["panel"]}" '
-        f'stroke="{P["border"]}" stroke-width="2"/>',
-        f'<path d="{text_path(badge_txt, badge_x + 12, 194, 2)}" fill="{P["cyan"]}"/>',
+        '</g>',
+        f'<rect x="{badge_x}" y="187" width="{badge_w}" height="28" rx="7" fill="none" '
+        f'stroke="{P["border"]}" stroke-width="1.5"/>',
+        f'<path d="{text_path(badge_txt, badge_x + 12, 194, 2)}" fill="{P["cyan"]}" shape-rendering="crispEdges"/>',
     ]
     return wrap_svg(W, H, "".join(body), "Ramin (0xramin) - I build what I need.")
 
 
-def build_langs():
+def build_langs(theme_name):
     W, H = 920, 82
-    P = PALETTE
+    P = THEMES[theme_name]
+    lc = P["lang_colors"]
     langs = [
-        ("C++", 41.4, P["pink"]),
-        ("JS", 18.0, P["amber"]),
-        ("C", 14.9, P["cyan"]),
-        ("TS", 8.9, P["green"]),
-        ("HTML", 6.8, P["purple"]),
-        ("OTHER", 10.0, P["sub"]),
+        ("C++", 41.4, lc["C++"]),
+        ("JS", 18.0, lc["JS"]),
+        ("C", 14.9, lc["C"]),
+        ("TS", 8.9, lc["TS"]),
+        ("HTML", 6.8, lc["HTML"]),
+        ("OTHER", 10.0, lc["OTHER"]),
     ]
 
     bx, by = 28, 18
-    segs, sw, gap = 108, 6, 2  # 108 * 8 - 2 = 862px
+    segs, sw, gap = 108, 6, 2
     total_pct = sum(p for _, p, _ in langs)
     counts = [max(1, round((p / total_pct) * segs)) for _, p, _ in langs]
     while sum(counts) > segs:
@@ -268,7 +304,6 @@ def build_langs():
         bar_parts.append(f'<path d="{d}" fill="{col}"/>')
         pos += count
 
-    # Legend centered cleanly below bar
     items = []
     for name, pct, col in langs:
         label = f"{name} {pct:.1f}%"
@@ -284,10 +319,12 @@ def build_langs():
         lx += w + lgap
 
     body = [
-        f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="12" fill="{P["bg"]}" '
-        f'stroke="{P["border"]}" stroke-width="2"/>',
+        f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="12" fill="none" '
+        f'stroke="{P["border"]}" stroke-width="1.5"/>',
+        '<g shape-rendering="crispEdges">',
         *bar_parts,
         *legend_svg,
+        '</g>',
     ]
     summary = ", ".join(f"{n} {p:.1f}%" for n, p, _ in langs)
     return wrap_svg(W, H, "".join(body), f"Languages: {summary}")
@@ -296,9 +333,11 @@ def build_langs():
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     files = {
-        "hero.svg": build_hero(),
-        "langs.svg": build_langs(),
-        "spacer.svg": '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>\n',
+        "hero-light.svg": build_hero("light"),
+        "hero-dark.svg": build_hero("dark"),
+        "langs-light.svg": build_langs("light"),
+        "langs-dark.svg": build_langs("dark"),
+        "spacer.svg": '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1"/>\n',
     }
     for name, content in files.items():
         path = os.path.join(OUT_DIR, name)

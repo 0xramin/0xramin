@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="assets/hero.svg" width="100%" alt="Ramin (0xramin) — I build what I need.">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="Ramin (0xramin) — I build what I need.">
+</picture>
 
 </div>
 
@@ -19,6 +23,10 @@
 
 <div align="center">
 
-<img src="assets/langs.svg" width="100%" alt="Languages: C++ 41.4%, JS 18.0%, C 14.9%, TS 8.9%, HTML 6.8%, Other 10.0%.">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/langs-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/langs-light.svg">
+  <img src="assets/langs-light.svg" width="100%" alt="Languages: C++ 41.4%, JS 18.0%, C 14.9%, TS 8.9%, HTML 6.8%, Other 10.0%.">
+</picture>
 
 </div>
