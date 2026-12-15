@@ -220,8 +220,8 @@ def build_hero():
         *star_svg,
         *sprite_svg,
         f'<path d="{text_path("0XRAMIN // TABRIZ", tx, 38, 2)}" fill="{P["muted"]}"/>',
-        f'<path d="{text_path("RAMIN MAHMOODI", tx + 3, 69, 6)}" fill="{P["shadow"]}"/>',
-        f'<path d="{text_path("RAMIN MAHMOODI", tx, 66, 6)}" fill="{P["text"]}"/>',
+        f'<path d="{text_path("RAMIN", tx + 3, 69, 6)}" fill="{P["shadow"]}"/>',
+        f'<path d="{text_path("RAMIN", tx, 66, 6)}" fill="{P["text"]}"/>',
         f'<path d="{text_path(tagline, tx, 128, 3)}" fill="{P["cyan"]}"/>',
         f'<rect x="{cur_x}" y="128" width="12" height="21" fill="{P["cyan"]}">'
         f'<animate attributeName="opacity" values="1;0;1" dur="1s" calcMode="discrete" repeatCount="indefinite"/></rect>',
@@ -235,7 +235,7 @@ def build_hero():
         f'stroke="{P["border"]}" stroke-width="2"/>',
         f'<path d="{text_path(badge_txt, badge_x + 12, 194, 2)}" fill="{P["cyan"]}"/>',
     ]
-    return wrap_svg(W, H, "".join(body), "Ramin Mahmoodi (0xramin) - I build what I need.")
+    return wrap_svg(W, H, "".join(body), "Ramin (0xramin) - I build what I need.")
 
 
 def build_langs():

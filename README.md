@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero.svg" width="100%" alt="Ramin Mahmoodi (0xramin) — I build what I need.">
+<img src="assets/hero.svg" width="100%" alt="Ramin (0xramin) — I build what I need.">
 
 </div>
 
